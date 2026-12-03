@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tanish Chaudhary | Portfolio</title>
+  <!-- Fonts (needs internet; the page still works with fallback fonts if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+
+  <!-- ===================== CSS ===================== -->
+  <style>
+    /* 1. Colour and font variables: change them here and the whole site updates */
+    :root {
+      --paper: #f2f6fa;
+      --ink: #14213d;
+      --pen: #2a5bd7;
+      --marker: #ffe45e;
+      --margin: #f25c7a;
+      --grid: rgba(42, 91, 215, 0.13);
+      --note: #ffffff;
+      --body-font: "Bricolage Grotesque", "Segoe UI", sans-serif;
+      --hand-font: "Caveat", "Comic Sans MS", cursive;
+    }
+    /* Night mode = blueprint */
+    body.night {
+      --paper: #0f1b3d;
+      --ink: #eef3ff;
+      --pen: #8fb0ff;
+      --marker: #c9a800;
+      --grid: rgba(255, 255, 255, 0.09);
+      --note: #17285a;
+    }
+
+    /* 2. Base styles */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--body-font);
+      color: var(--ink);
+      background-color: var(--paper);
+      /* graph paper made with two gradients */
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+      line-height: 1.6;
+      transition: background-color .4s, color .4s;
+    }
+    /* red margin line like a school notebook */
+    body::before {
+      content: "";
+      position: fixed; top: 0; bottom: 0; left: 56px;
+      width: 2px; background: var(--margin); opacity: .55;
+      pointer-events: none;
+    }
+    section, header.hero, footer { max-width: 960px; margin: 0 auto; padding: 4.5rem 1.5rem 4.5rem 5.5rem; }
+    h1, h2, h3 { line-height: 1.1; }
+    h2 { font-size: 2.2rem; margin-bottom: 1.5rem; }
+    a { color: var(--pen); }
+    :focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; }
+
+    /* 3. Navigation */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap;
+      padding: .8rem 1.5rem .8rem 5.5rem;
+      background: var(--paper); border-bottom: 2px solid var(--ink);
+    }
+    nav .logo { font-weight: 800; margin-right: auto; text-decoration: none; color: var(--ink); }
+    nav a { text-decoration: none; color: var(--ink); font-weight: 600; }
+    nav a:hover { background: var(--marker); }
+    #themeBtn {
+      font: inherit; cursor: pointer; padding: .3rem .8rem;
+      border: 2px solid var(--ink); background: var(--note); color: var(--ink);
+      border-radius: 999px;
+    }
+
+    /* 4. Hero */
+    .hero h1 { font-size: clamp(2.8rem, 9vw, 6rem); font-weight: 800; letter-spacing: -2px; }
+    .hl { background: linear-gradient(transparent 55%, var(--marker) 55%); }
+    .role { font-size: 1.5rem; margin-top: 1rem; min-height: 2.2rem; }
+    .cursor { border-right: 3px solid var(--pen); animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { border-color: transparent; } }
+    .scribble {
+      font-family: var(--hand-font); font-size: 1.6rem; color: var(--margin);
+      display: inline-block; transform: rotate(-4deg); margin-top: 1.5rem;
+    }
+    .btn {
+      display: inline-block; margin: 1.5rem 1rem 0 0; padding: .7rem 1.4rem;
+      border: 2px solid var(--ink); background: var(--pen); color: #fff;
+      font-weight: 600; text-decoration: none; box-shadow: 5px 5px 0 var(--ink);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+    .btn.alt { background: var(--note); color: var(--ink); }
+
+    /* 5. About + skills */
+    .about-text { max-width: 60ch; }
+    .chips { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+    .chip {
+      font: inherit; cursor: pointer; padding: .35rem 1rem;
+      border: 2px solid var(--ink); background: var(--note); color: var(--ink);
+      border-radius: 999px;
+    }
+    .chip:hover, .chip.active { background: var(--marker); color: #14213d; }
+
+    /* 6. Projects as sticky notes */
+    .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.8rem; }
+    .note {
+      background: var(--note); border: 2px solid var(--ink); padding: 1.3rem;
+      box-shadow: 6px 6px 0 var(--ink); transition: transform .25s;
+    }
+    .note:nth-child(odd)  { transform: rotate(-1.5deg); }
+    .note:nth-child(even) { transform: rotate(1.2deg); }
+    .note:hover { transform: rotate(0) scale(1.03); }
+    .note h3 { margin-bottom: .5rem; }
+    .note .tag { font-family: var(--hand-font); font-size: 1.3rem; color: var(--margin); }
+    .note.hidden { display: none; }
+
+    /* 7. Contact form */
+    form { display: grid; gap: 1rem; max-width: 480px; }
+    label { font-weight: 600; }
+    input, textarea {
+      width: 100%; font: inherit; padding: .6rem;
+      border: 2px solid var(--ink); background: var(--note); color: var(--ink);
+    }
+    .error { color: var(--margin); font-size: .95rem; min-height: 1.2rem; }
+    #formMsg { font-family: var(--hand-font); font-size: 1.6rem; color: var(--pen); }
+    button.btn { cursor: pointer; font: inherit; font-weight: 600; margin: 0; }
+
+    footer { padding-top: 2rem; padding-bottom: 3rem; }
+
+    /* 8. Small screens + reduced motion */
+    @media (max-width: 600px) {
+      body::before { left: 20px; }
+      section, header.hero, footer { padding-left: 2.2rem; }
+      nav { padding-left: 2.2rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+
+<!-- ===================== HTML ===================== -->
+<body>
+  <nav>
+    <a class="logo" href="#top">Tanish Chaudhary</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+    <button id="themeBtn" type="button">Night mode</button>
+  </nav>
+
+  <header class="hero" id="top">
+    <h1>Hi, I'm <span class="hl">Tanish Chaudhary</span></h1>
+    <p class="role">I am a <span id="typed"></span><span class="cursor">&nbsp;</span></p>
+    <p class="scribble">first-year B.Tech CSE (AI &amp; ML) student</p>
+    <div>
+      <a class="btn" href="#projects">See my projects</a>
+      <a class="btn alt" href="#contact">Say hello</a>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>About me</h2>
+    <p class="about-text">
+      I'm starting my journey in computer science with a focus on artificial intelligence and machine learning.
+      I like turning small ideas into working programs, and this portfolio is my first semester web development project.
+      Replace this paragraph with a few lines about you: your interests, what you are learning, and what you want to build.
+    </p>
+    <p class="about-text" style="margin-top:1rem">Click a skill to see the projects that use it.</p>
+    <div class="chips" id="chips">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="html">HTML</button>
+      <button class="chip" data-filter="css">CSS</button>
+      <button class="chip" data-filter="js">JavaScript</button>
+      <button class="chip" data-filter="python">Python</button>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="notes">
+      <!-- data-skills lists the skills used. Copy a block to add a new project. -->
+      <article class="note" data-skills="html css js">
+        <span class="tag">this website</span>
+        <h3>Personal Portfolio</h3>
+        <p>My first semester project, built with plain HTML, CSS and JavaScript. Includes a night mode and filters.</p>
+      </article>
+      <article class="note" data-skills="python">
+        <span class="tag">beginner</span>
+        <h3>Number Guessing Game</h3>
+        <p>A Python program that picks a random number and gives hints until you guess it.</p>
+      </article>
+      <article class="note" data-skills="html css">
+        <span class="tag">practice</span>
+        <h3>Recipe Page</h3>
+        <p>A simple page to practise headings, lists, images and basic styling.</p>
+      </article>
+      <article class="note" data-skills="html css js">
+        <span class="tag">practice</span>
+        <h3>To-Do List</h3>
+        <p>Add and remove tasks in the browser using JavaScript events.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <form id="contactForm" novalidate>
+      <div>
+        <label for="name">Name</label>
+        <input id="name" type="text" autocomplete="name">
+        <div class="error" id="nameErr"></div>
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email">
+        <div class="error" id="emailErr"></div>
+      </div>
+      <div>
+        <label for="msg">Message</label>
+        <textarea id="msg" rows="4"></textarea>
+        <div class="error" id="msgErr"></div>
+      </div>
+      <button class="btn" type="submit">Send message</button>
+      <p id="formMsg" role="status"></p>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Made by Tanish</p>
+  </footer>
+
+  <!-- ===================== JavaScript ===================== -->
+  <script>
+    // 1. Typing effect: types each role, deletes it, then moves to the next
+    const roles = ["student developer", "future ML engineer", "curious problem solver"];
+    const typedEl = document.getElementById("typed");
+    let roleIndex = 0, charIndex = 0, deleting = false;
+
+    function type() {
+      const word = roles[roleIndex];
+      typedEl.textContent = word.slice(0, charIndex);
+      if (!deleting && charIndex < word.length) {
+        charIndex++;
+        setTimeout(type, 90);
+      } else if (!deleting) {
+        deleting = true;
+        setTimeout(type, 1400);
+      } else if (charIndex > 0) {
+        charIndex--;
+        setTimeout(type, 45);
+      } else {
+        deleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        setTimeout(type, 300);
+      }
+    }
+    type();
+
+    // 2. Night mode toggle (remembers your choice)
+    const themeBtn = document.getElementById("themeBtn");
+    function setTheme(night) {
+      document.body.classList.toggle("night", night);
+      themeBtn.textContent = night ? "Day mode" : "Night mode";
+      try { localStorage.setItem("night", night); } catch (e) {}
+    }
+    themeBtn.addEventListener("click", () => setTheme(!document.body.classList.contains("night")));
+    try { setTheme(localStorage.getItem("night") === "true"); } catch (e) {}
+
+    // 3. Filter projects by skill
+    const chips = document.querySelectorAll(".chip");
+    const notes = document.querySelectorAll(".note");
+    chips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        chips.forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        const filter = chip.dataset.filter;
+        notes.forEach(note => {
+          const skills = note.dataset.skills.split(" ");
+          note.classList.toggle("hidden", filter !== "all" && !skills.includes(filter));
+        });
+      });
+    });
+
+    // 4. Contact form validation
+    const form = document.getElementById("contactForm");
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const msg = document.getElementById("msg").value.trim();
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      document.getElementById("nameErr").textContent = name ? "" : "Enter your name.";
+      document.getElementById("emailErr").textContent = emailOk ? "" : "Enter a valid email, like name@example.com.";
+      document.getElementById("msgErr").textContent = msg.length >= 10 ? "" : "Write at least 10 characters.";
+
+      const formMsg = document.getElementById("formMsg");
+      if (name && emailOk && msg.length >= 10) {
+        formMsg.textContent = "Thanks " + name + ", your message is ready to send!";
+        form.reset();
+      } else {
+        formMsg.textContent = "";
+      }
+    });
+
+    // 5. Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
